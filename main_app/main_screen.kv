@@ -1,0 +1,218 @@
+<HomeScreen>:
+    name: 'Home'
+    BoxLayout:
+        padding: sp(50)
+        orientation: 'vertical'
+
+        Label:
+            text: 'Crypto App'
+            font_size: '40dp'
+            bold: True
+
+        BoxLayout:
+            orientation: 'horizontal'
+            padding: sp(100)
+
+        BoxLayout:
+            StyledButton:
+                text: 'Login'
+                on_release: app.root.current = 'Login'
+
+        BoxLayout:
+            StyledButton:
+                text: 'Create'
+                on_release: app.root.current = 'Create'
+
+<LoginScreen>:
+    name: 'Login'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(40)
+        spacing: dp(20)
+
+        Label:
+            id: login_id
+            text: 'Login'
+            font_size: '24sp'
+            bold: True
+            size_hint_y: None
+            height: dp(40)
+
+        Widget:
+
+        StyledSpinner:
+            id: user_spinner
+            text: 'Choose User'
+            values: []
+            size_hint_y: None
+            height: dp(50)
+            on_text:
+                if self.text != 'Choose User': app.displayed_username = self.text; app.root.current = 'CryptoApp'
+
+        StyledButton:
+            text: 'Switch User'
+            size_hint_y: None
+            height: dp(50)
+            on_release:
+                root.ids.user_spinner.text = 'Choose User'
+                app.root.current = 'Home'
+
+        Widget:
+
+<CreateScreen>:
+    name: 'Create'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(40)
+        spacing: dp(20)
+
+        Label:
+            text: 'Create User'
+            font_size: '24sp'
+            bold: True
+
+        TextInput:
+            id: new_user_name
+            hint_text: 'Enter New User Name'
+            multiline: False
+
+        StyledButton:
+            text: 'Submit'
+            on_release:
+                app.create_user(new_user_name.text)
+                app.root.current = 'CryptoApp'
+
+        Label:
+            id: create_label
+            text: ""
+            color: 1, 0, 1, 1
+
+        StyledButton:
+            text: 'Cancel'
+            on_release: app.root.current = 'Home'
+
+<DeleteScreen>:
+    name: 'Delete'
+    BoxLayout:
+        orientation: 'vertical'
+
+        Label:
+            text: 'Delete User'
+
+        StyledButton:
+            id: delete_user_name
+            text: 'Confirm Delete User'
+            on_release:
+                app.delete_user(app.displayed_username)
+                app.root.current = 'Login'
+
+        Label:
+            id: delete_label
+            text: ""
+            color: 1, 0, 1, 1
+
+        BoxLayout:
+            orientation: 'horizontal'
+            padding: sp(100)
+
+        StyledButton:
+            text: 'Cancel'
+            on_release: app.root.current = 'Home'
+
+<CryptoAppScreen>:
+    name: 'CryptoApp'
+    BoxLayout:
+        orientation: 'vertical'
+
+        Label:
+            id: username_label
+            text: app.displayed_username
+            font_size: '24sp'
+            bold: True
+
+        StyledButton:
+            text: 'Help'
+            on_press: app.root.current = 'Help'
+
+        StyledButton:
+            text: 'Portfolio Tracker'
+            on_release: app.root.current = 'portfolioHome'
+
+        StyledButton:
+            text: 'Historical Price'
+            on_release: app.root.current = 'historical_main'
+
+        StyledButton:
+            text: 'Switch User/Logout'
+            on_release: app.root.current = 'Home'
+
+        StyledButton:
+            text: 'Delete User'
+            on_release: app.root.current = 'Delete'
+
+<HelpAppScreen>:
+    name: 'Help'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(10)
+
+        Label:
+            text: 'Help & Instructions'
+            font_size: '24sp'
+            bold: True
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(10)
+
+                Label:
+                    text: "1. Login to your account using the Login screen.\n\n2. Create a new account if you're a new user.\n\n3. Navigate to your portfolio using the 'Portfolio Tracker' button.\n\n4. Add, update, or delete cryptocurrencies and portfolio entries.\n\n5. Use the 'View Coin History' button to view past prices.\n\n6. Go to the Value screen to see the current value and changes.\n\n7. Open 'Historical Price Viewer to select coin and view history of coin.\n\n8. Export historical charts as CSV if needed.\n\nIf you need more help, contact support@example.com."
+                    text_size: self.width, None
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    halign: 'left'
+                    valign: 'top'
+
+        StyledButton:
+            text: "View CoinGecko API Docs"
+            size_hint_y: None
+            height: dp(50)
+            on_release: import webbrowser; webbrowser.open("https://docs.coingecko.com/reference/introduction")
+
+        StyledButton:
+            text: 'Back'
+            size_hint_y: None
+            height: dp(50)
+            on_release: app.root.current = 'CryptoApp'
+
+<StyledButton@Button>:
+    background_normal: ''
+    background_color: 1, 1, 1, 1
+    color: 0, 0, 0, 1
+    size_hint: 1, 1
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 1
+        Line:
+            width: 3
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 10)
+
+<StyledSpinner@Spinner>:
+    background_normal: ''
+    background_color: 1, 1, 1, 1
+    color: 0, 0, 0, 1
+    size_hint: 1, 1
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 1
+        Line:
+            width: 3
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 10)

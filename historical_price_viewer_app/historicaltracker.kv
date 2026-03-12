@@ -1,0 +1,241 @@
+<RootWidget@ScreenManager>:
+    HistoricalMainScreen:
+        name: 'historical_main'
+    SelectCoinScreen:
+        name: 'select_coin'
+    ViewHistoryScreen:
+        name: 'view_history'
+
+<HistoricalMainScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 10
+
+        Label:
+            text: 'Historical Price Viewer App'
+            bold: True
+            font_size: '24sp'
+            size_hint_y: None
+            height: self.texture_size[1] + 20
+
+        StyledButton:
+            text: 'Select Coin'
+            on_press: app.root.current = 'select_coin'
+
+        StyledButton:
+            text: 'View History'
+            on_press: app.root.current = 'view_history'
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '40dp'
+            spacing: 40
+
+            Button:
+                text: 'Home'
+                background_normal: ''
+                background_color: 0.5, 0.5, 0.5, 1
+                on_release: app.root.current = 'CryptoApp'
+
+<SelectCoinScreen>:
+    name: 'select_coin'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 40
+        spacing: 80
+
+        Label:
+            text: 'Select A Coin Page'
+            font_size: '30sp'
+            bold: True
+            halign: 'center'
+            valign: 'middle'
+            size_hint_y: None
+            height: '50dp'
+            text_size: self.size
+
+        Spinner:
+            id: coin_spinner
+            text: '[Choose a Coin]'
+            size_hint_y: None
+            height: 100
+            on_text: root.update_coin_info(self, self.text)
+            pos_hint: {'center_x': 0.5}
+            background_normal: ''
+            background_color: 1, 1, 1, 1
+            color: 0, 0, 0, 1
+
+        Label:
+            id: name_label
+            text: 'Name: '
+            font_size: '30sp'
+            color: 1, 1, 1, 1
+            halign: 'center'
+            valign: 'middle'
+            size_hint_y: None
+            height: '50dp'
+            text_size: self.size
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: 120
+            padding: 10
+
+            Widget:
+
+            AsyncImage:
+                id: symbol_image
+                source: ''
+                size_hint: None, None
+                size: 100, 100
+                allow_stretch: True
+
+            Widget:
+
+        Label:
+            id: price_label
+            text: 'Current Price: '
+            font_size: '30sp'
+            color: 1, 1, 1, 1
+            halign: 'center'
+            valign: 'middle'
+            size_hint_y: None
+            height: '50dp'
+            text_size: self.size
+
+        Label:
+            id: change_label
+            text: '24 Hour % Change: '
+            font_size: '30sp'
+            color: 1, 1, 1, 1
+            halign: 'center'
+            valign: 'middle'
+            size_hint_y: None
+            height: '50dp'
+            text_size: self.size
+
+        StyledButton:
+            text: 'Return To Historical Menu'
+            size_hint_y: None
+            height: 70
+            on_press: app.root.current = 'historical_main'
+
+<ViewHistoryScreen>:
+    name: 'view_history'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 10
+
+        Label:
+            text: 'View History Page'
+            font_size: '30sp'
+            bold: True
+            halign: 'center'
+            valign: 'middle'
+            size_hint_y: None
+            height: '50dp'
+            text_size: self.size
+
+        Spinner:
+            id: coin_spinner
+            text: '[Selected Coin]'
+            values: []
+            size_hint_y: None
+            height: 50
+            pos_hint: {'center_x': 0.5}
+            background_normal: ''
+            background_color: 1, 1, 1, 1
+            color: 0, 0, 0, 1
+
+        Spinner:
+            id: chart_type_spinner
+            text: 'Chart Type'
+            values: ['Line', 'Bar', 'Candlestick']
+            size_hint_y: None
+            height: 70
+            background_normal: ''
+            background_color: 0.5, 0.5, 0.5, 1
+            color: 0, 0, 0, 1
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+            size_hint_y: None
+            height: 50
+
+            TextInput:
+                id: start_date
+                hint_text: 'Start Date: MM/DD/YYYY'
+                multiline: False
+
+            TextInput:
+                id: end_date
+                hint_text: 'End Date: MM/DD/YYYY'
+                multiline: False
+
+        StyledButton:
+            id: view_chart_button
+            text: 'View Chart'
+            size_hint_y: None
+            height: 70
+            background_normal: ''
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: root.validate_dates()
+
+        Label:
+            text: 'Historical Price Data'
+            size_hint_y: None
+            height: 50
+
+        Image:
+            id: chart_image
+            source: ''
+            allow_stretch: True
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: 50
+
+            Label:
+                id: avg_label
+                text: 'Average: '
+                color: 1, 1, 1, 1
+
+            Label:
+                id: high_label
+                text: 'High: '
+                color: 1, 1, 1, 1
+
+            Label:
+                id: low_label
+                text: 'Low: '
+                color: 1, 1, 1, 1
+
+        StyledButton:
+            text: 'Export as CSV'
+            size_hint_y: None
+            height: 50
+            on_press: root.export_csv()
+
+        StyledButton:
+            text: 'Return To Historical Menu'
+            size_hint_y: None
+            height: 70
+            on_press: app.root.current = 'historical_main'
+
+<StyledButton@Button>:
+    background_normal: ''
+    background_color: 1, 1, 1, 1
+    color: 0, 0, 0, 1
+    size_hint: 1, 1
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 1
+        Line:
+            width: 3
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 10)

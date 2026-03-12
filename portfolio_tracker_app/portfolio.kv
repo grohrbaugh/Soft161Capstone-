@@ -1,0 +1,405 @@
+<RootWidget@ScreenManager>:
+    PortfolioHomeScreen:
+        name: 'portfolioHome'
+    CryptoScreen:
+        name: 'crypto'
+    UpdateCScreen:
+        name: 'update_crypto'
+    DeleteCScreen:
+        name: 'delete_crypto'
+    UpdatePScreen:
+        name: 'update_portfolio'
+    DeletePScreen:
+        name: 'delete_portfolio'
+    PortfolioScreen:
+        name: 'portfolio'
+    ValueScreen:
+        name: 'value'
+    ViewCoinScreen:
+        name: 'view_coin'
+
+<PortfolioHomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 10
+
+        Label:
+            text: 'Portfolio Tracker Menu'
+            bold: True
+            font_size: '24sp'
+            size_hint_y: None
+            height: self.texture_size[1] + 20
+
+        StyledButton:
+            text: 'New Cryptocurrency'
+            on_press: app.root.current = 'crypto'
+
+        StyledButton:
+            text: 'New Portfolio Entry'
+            on_press: app.root.current = 'portfolio'
+
+        StyledButton:
+            text: 'Check Portfolio Value'
+            on_press: app.root.current = 'value'
+
+        StyledButton:
+            text: 'View Coin History'
+            on_press: app.root.current = 'view_coin'
+
+        StyledButton:
+            text: 'Home'
+            size_hint_y: None
+            height: 56
+            background_normal: ''
+            background_color: 0.5, 0.5, 0.5, 1
+            color: 1, 1, 1, 1
+            on_press: app.root.current = 'CryptoApp'
+
+<UpdatePScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: 'Update Portfolio Entry'
+            font_size: '24sp'
+
+        Label:
+            text: 'Old Crypto:'
+        TextInput:
+            id: old_crypto
+            multiline: False
+
+        Label:
+            text: 'Old Amount:'
+        TextInput:
+            id: old_amount
+            multiline: False
+
+        Label:
+            text: 'Old Date (MM/DD/YYYY):'
+        TextInput:
+            id: old_date
+            multiline: False
+
+        Label:
+            text: 'New Crypto:'
+        TextInput:
+            id: new_crypto
+            multiline: False
+
+        Label:
+            text: 'New Amount:'
+        TextInput:
+            id: new_amount
+            multiline: False
+
+        Label:
+            text: 'New Date (MM/DD/YYYY):'
+        TextInput:
+            id: new_date
+            multiline: False
+
+        Label:
+            text: root.error
+            font_size: '14sp'
+            color: 1, 0, 0, 1
+
+        StyledButton:
+            text: 'Update Entry'
+            on_press: root.update_entry()
+
+        StyledButton:
+            text: 'Back to Portfolio Menu'
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: app.root.current = 'portfolioHome'
+
+<DeletePScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: 'Delete Portfolio Entry'
+            font_size: '24sp'
+
+        Label:
+            text: 'Cryptocurrency:'
+        TextInput:
+            id: delete_crypto_entry
+            multiline: False
+
+        Label:
+            text: 'Amount:'
+        TextInput:
+            id: delete_amount
+            multiline: False
+
+        Label:
+            text: 'Date (MM/DD/YYYY):'
+        TextInput:
+            id: delete_date
+            multiline: False
+
+        Label:
+            text: root.error
+            font_size: '14sp'
+            color: 1, 0, 0, 1
+
+        StyledButton:
+            text: 'Delete Entry'
+            on_press: root.delete_entry()
+
+        StyledButton:
+            text: 'Back to Portfolio Menu'
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: app.root.current = 'portfolioHome'
+
+<CryptoScreen>:
+    name: 'crypto'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 40
+        spacing: 20
+
+        Label:
+            text: 'Add New Cryptocurrency'
+            font_size: '24sp'
+
+        Label:
+            text: 'Name:'
+        TextInput:
+            id: text1
+            multiline: False
+            on_text: root.new_crypto = self.text
+
+        Label:
+            text: 'Symbol:'
+        TextInput:
+            id: text2
+            multiline: False
+
+        StyledButton:
+            text: 'Get Price'
+            on_press: root.update_crypto_price()
+
+        Label:
+            text: 'Current Price: ' + root.crypto_price
+
+        Label:
+            text: root.error
+            color: 1, 0, 0, 1
+
+        StyledButton:
+            text: 'Submit'
+            on_press: root.submit()
+
+        BoxLayout:
+            spacing: 20
+            StyledButton:
+                text: 'Update Existing'
+                on_press: app.root.current = 'update_crypto'
+            StyledButton:
+                text: 'Delete Existing'
+                on_press: app.root.current = 'delete_crypto'
+
+        StyledButton:
+            text: 'Back to Portfolio Menu'
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: app.root.current = 'portfolioHome'
+
+<UpdateCScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: 'Update Cryptocurrency Symbol'
+            font_size: '24sp'
+            size_hint_y: None
+            height: self.texture_size[1] + 20
+
+        Label:
+            text: 'Old Symbol:'
+        TextInput:
+            id: old_symbol
+            multiline: False
+
+        Label:
+            text: 'New Symbol:'
+        TextInput:
+            id: new_symbol
+            multiline: False
+
+        Label:
+            text: root.error
+            color: 1, 0, 0, 1
+
+        StyledButton:
+            text: 'Update Symbol'
+            on_press: root.update_symbol()
+
+        StyledButton:
+            text: 'Back to Cryptocurrency Menu'
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: app.root.current = 'crypto'
+
+<DeleteCScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: 'Delete Cryptocurrency'
+            font_size: '24sp'
+            size_hint_y: None
+            height: self.texture_size[1] + 20
+
+        Label:
+            text: 'Enter Name of Cryptocurrency to Delete:'
+        TextInput:
+            id: delete_crypto
+            multiline: False
+
+        Label:
+            text: root.error
+            color: 1, 0, 0, 1
+
+        StyledButton:
+            text: 'Delete Cryptocurrency'
+            on_press: root.delete_crypto()
+
+        StyledButton:
+            text: 'Back to Cryptocurrency Menu'
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: app.root.current = 'crypto'
+
+StyledButton:
+    text: 'Back to Portfolio Menu'
+    background_color: 0.5, 0.5, 0.5, 1
+    on_press: app.root.current = 'portfolioHome'
+
+
+<PortfolioScreen>:
+    name: 'portfolio'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 40
+        spacing: 20
+
+        Label:
+            text: 'Add Portfolio Entry'
+            font_size: '24sp'
+
+        Label:
+            text: 'Cryptocurrency Name:'
+        TextInput:
+            id: text3
+            multiline: False
+            on_text: root.crypto_entry = self.text
+
+        Label:
+            text: 'Amount Purchased:'
+        TextInput:
+            id: text4
+            multiline: False
+
+        Label:
+            text: 'Date Purchased (MM/DD/YYYY):'
+        TextInput:
+            id: text5
+            multiline: False
+
+        Label:
+            text: root.error
+            color: 1, 0, 0, 1
+
+        StyledButton:
+            text: 'Submit'
+            on_press: root.submit_portfolio()
+
+        BoxLayout:
+            spacing: 20
+            StyledButton:
+                text: 'Update Entry'
+                on_press: app.root.current = 'update_portfolio'
+            StyledButton:
+                text: 'Delete Entry'
+                on_press: app.root.current = 'delete_portfolio'
+
+        StyledButton:
+            text: 'Back to Portfolio Menu'
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: app.root.current = 'portfolioHome'
+
+<ValueScreen>:
+    name: 'value'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 20
+
+        Label:
+            text: 'Portfolio Value'
+            font_size: '24sp'
+
+        Label:
+            text: 'Total Portfolio Value: ' + root.display_total
+
+        Label:
+            text: 'Percentage Change: ' + root.display_change
+
+        StyledButton:
+            text: 'Refresh'
+            on_press:
+                root.calculate_total()
+                root.calculate_percentage_change()
+
+        StyledButton:
+            text: 'Back to Portfolio Menu'
+            size_hint_y: None
+            height: 56
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: app.root.current = 'portfolioHome'
+
+<ViewCoinScreen>:
+    name: 'view_coin'
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+        padding: 10
+
+        Label:
+            text: 'Your Portfolio Entries'
+            font_size: '24sp'
+
+        ScrollView:
+            GridLayout:
+                id: coin_list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+
+        StyledButton:
+            text: 'Back to Portfolio Menu'
+            size_hint_y: None
+            height: 56
+            background_color: 0.5, 0.5, 0.5, 1
+            on_press: app.root.current = 'portfolioHome'
+
+<StyledButton@Button>:
+    background_normal: ''
+    background_color: 1, 1, 1, 1
+    color: 0, 0, 0, 1
+    size_hint: 1, 1
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 1
+        Line:
+            width: 3
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 10)
